@@ -1,0 +1,36 @@
+{
+    "name": "wasys/whatsapp-marketing-system",
+    "description": "نظام إدارة WhatsApp متكامل للتسويق والمراسلة",
+    "type": "project",
+    "version": "2.1.0",
+    "keywords": ["whatsapp", "marketing", "php", "mysql", "nodejs"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "WaSys Team",
+            "email": "team@wasys.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4.0",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*", 
+        "ext-json": "*",
+        "ext-curl": "*",
+        "ext-gd": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "WaSys\\": "includes/",
+            "WaSys\\Api\\": "api/classes/"
+        },
+        "files": [
+            "includes/functions.php"
+        ]
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@php scripts/install.php"
+        ]
+    }
+}

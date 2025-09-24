@@ -1,0 +1,184 @@
+{
+  "name": "wasys-whatsapp-service",
+  "version": "1.0.0",
+  "description": "WaSys WhatsApp Web Integration Service - خدمة التكامل مع واتساب ويب لنظام WaSys",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop wasys-whatsapp",
+    "pm2:restart": "pm2 restart wasys-whatsapp",
+    "pm2:logs": "pm2 logs wasys-whatsapp",
+    "test": "jest",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "setup": "node setup.js",
+    "build": "echo 'No build step required'",
+    "postinstall": "echo 'Installation completed successfully'"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-web",
+    "automation",
+    "messaging",
+    "api",
+    "nodejs",
+    "wasys",
+    "marketing",
+    "bulk-messaging",
+    "chatbot"
+  ],
+  "author": {
+    "name": "WaSys Development Team",
+    "email": "dev@wasys.com",
+    "url": "https://wasys.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/wasys/whatsapp-service",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wasys/whatsapp-service.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wasys/whatsapp-service/issues"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.23.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "mysql2": "^3.6.5",
+    "fs-extra": "^11.1.1",
+    "qrcode": "^1.5.3",
+    "multer": "^1.4.5-lts.1",
+    "moment": "^2.29.4",
+    "dotenv": "^16.3.1",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "compression": "^1.7.4",
+    "morgan": "^1.10.0",
+    "uuid": "^9.0.1",
+    "sharp": "^0.33.0",
+    "mime-types": "^2.1.35",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "joi": "^17.11.0",
+    "winston": "^3.11.0",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.55.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "prettier": "^3.1.1",
+    "@types/node": "^20.10.4"
+  },
+  "optionalDependencies": {
+    "puppeteer": "^21.6.1"
+  },
+  "peerDependencies": {
+    "puppeteer": ">=19.0.0"
+  },
+  "config": {
+    "port": 3000,
+    "environment": "production"
+  },
+  "directories": {
+    "lib": "./lib",
+    "test": "./test",
+    "doc": "./docs"
+  },
+  "files": [
+    "app.js",
+    "setup.js",
+    "ecosystem.config.js",
+    "lib/",
+    "config/",
+    "README.md",
+    "LICENSE"
+  ],
+  "nodemonConfig": {
+    "watch": [
+      "app.js",
+      "lib/",
+      "config/"
+    ],
+    "ext": "js,json",
+    "ignore": [
+      "node_modules/",
+      "session/",
+      "uploads/",
+      "logs/",
+      "test/"
+    ],
+    "delay": "2500"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverage": true,
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "testMatch": [
+      "**/test/**/*.test.js"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/test/setup.js"
+    ]
+  },
+  "eslintConfig": {
+    "extends": [
+      "airbnb-base",
+      "prettier"
+    ],
+    "env": {
+      "node": true,
+      "es2022": true,
+      "jest": true
+    },
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-console": "off",
+      "no-process-exit": "off",
+      "global-require": "off",
+      "import/no-dynamic-require": "off",
+      "no-underscore-dangle": "off",
+      "consistent-return": "off"
+    }
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "tabWidth": 2,
+    "semi": true,
+    "printWidth": 100
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/wasys"
+  },
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ]
+}
